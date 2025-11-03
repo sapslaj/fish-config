@@ -312,21 +312,21 @@ command -q zoxide && zoxide init fish | source
 command -q mise && mise activate fish | source
 
 if test -d "$HOME/go/bin"; and not contains "$HOME/go/bin" $PATH
-  set -gp PATH -p "$HOME/go/bin"
+  set -gp PATH "$HOME/go/bin"
 end
 
 if test -d "$HOME/.bun/bin"; and not contains "$HOME/.bun/bin" $PATH
-  set -gp PATH -p "$HOME/.bun/bin"
+  set -gp PATH "$HOME/.bun/bin"
 end
 
 if test -d "$HOME/.pulumi/bin"; and not contains "$HOME/.pulumi/bin" $PATH
-  set -gp PATH -p "$HOME/.pulumi/bin"
+  set -gp PATH "$HOME/.pulumi/bin"
 end
 
 if command -q pyenv
   set -gx PYENV_ROOT $HOME/.pyenv
   if not contains "$PYENV_ROOT/bin" $PATH
-    set -gp PATH -p $PYENV_ROOT/bin
+    set -gp PATH $PYENV_ROOT/bin
   end
   pyenv init - fish | source
 end
