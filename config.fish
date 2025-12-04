@@ -27,7 +27,6 @@ set -gx AWS_PAGER ""
 set -gx PAGER "less -R"
 set -gx EDITOR nvim
 set -gx GIT_EDITOR "$EDITOR"
-set -gx BROWSER none
 set -gx JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION true
 set -gx VIRTUAL_ENV_DISABLE_PROMPT true
 
