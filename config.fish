@@ -13,9 +13,15 @@ if test -d /opt/homebrew/bin
   set -gx HOMEBREW_NO_INSTALL_CLEANUP 1
   set -gx HOMEBREW_NO_INSTALL_UPGRADE 1
   set -gx HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK 1
-  set -gp PATH -p /opt/homebrew/sbin
-  set -gp PATH -p /opt/homebrew/bin
-  set -gpx LD_LIBRARY_PATH /opt/homebrew/lib
+  if not contains /opt/homebrew/sbin $PATH
+    set -gp PATH /opt/homebrew/sbin
+  end
+  if not contains /opt/homebrew/bin $PATH
+    set -gp PATH /opt/homebrew/bin
+  end
+  if not contains /opt/homebrew/lib $LD_LIBRARY_PATH
+    set -gpx LD_LIBRARY_PATH /opt/homebrew/lib
+  end
 end
 
 # other misc configs
@@ -30,9 +36,10 @@ set -gx GIT_EDITOR "$EDITOR"
 set -gx JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION true
 set -gx VIRTUAL_ENV_DISABLE_PROMPT true
 
-if not contains "$HOME/.local/bin" $PATH
-  set -gp PATH -p "$HOME/.local/bin"
+if set index (contains -i "$HOME/.local/bin" $PATH)
+  set -e PATH[$index]
 end
+set -gp PATH "$HOME/.local/bin"
 
 # revert old ctrl-c behavior
 bind ctrl-c cancel-commandline
@@ -150,6 +157,7 @@ abbr -a kctx kubectx
 abbr -a kns kubens
 abbr -a kca kubectl --all-namespaces
 abbr -a kaf kubectl apply -f
+abbr -a kak kubectl apply -k
 abbr -a keti kubectl exec -t -i
 abbr -a kcuc kubectl config use-context
 abbr -a kcsc kubectl config set-context
@@ -328,4 +336,9 @@ if command -q pyenv
     set -gp PATH $PYENV_ROOT/bin
   end
   pyenv init - fish | source
+end
+
+if test -d "$HOME/.bun"
+  set --export BUN_INSTALL "$HOME/.bun"
+  set --export PATH $BUN_INSTALL/bin $PATH
 end
